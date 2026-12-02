@@ -1,21 +1,21 @@
-export const metadata = { title: "Projects | John Steven" };
+import { projects } from '@/lib/projects';
+import Link from 'next/link';
 
-const projects = [
-  { id: 1, name: "1st Project: Task Manager", description: "A simple task management app." },
-  { id: 2, name: "2nd Project: Portfolio Website", description: "A personal portfolio website." },
-  { id: 3, name: "3rd Project: Blog Platform", description: "A simple blog platform." },
-];
+export const metadata = { title: "Projects | John Steven" };
 
 export default function ProjectsPage() {
   return (
     <main className="p-8">
-      <h1 className="text-3xl font-bold">Projects</h1>
-      {projects.map((project) => (
-        <div key={project.id} className="mt-4">
-          <h2 className="text-xl font-semibold">{project.name}</h2>
-          <p>{project.description}</p>
-        </div>
-      ))}
+      <h1 className="text-2xl font-bold">Projects</h1>
+      <ul className="mt-4 space-y-2">
+        {projects.map((p) => (
+          <li key={p.slug}>
+            <Link href={`/projects/${p.slug}`} className="underline">
+              {p.name}
+            </Link>
+          </li>
+        ))}
+      </ul>
     </main>
   );
 }
