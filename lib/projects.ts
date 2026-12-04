@@ -5,11 +5,23 @@ export type Project = {
 };
 
 export const projects: Project[] = [
-    {slug: "project-1", name: "1st Project: Task Manager", description: "A simple task management app."},
-    {slug: "project-2", name: "2nd Portfolio Website", description: "A personal portfolio website."},
-    {slug: "project-3", name: "3rd Blog Platform", description: "A minimalist blog platform."},
+  {
+    slug: "student-task-manager",
+    name: "Student Task Manager",
+    description: "A simple app for organizing assignments, deadlines, and study tasks.",
+  },
+  {
+    slug: "personal-portfolio",
+    name: "Personal Portfolio",
+    description: "A portfolio website introducing me and showcasing my work.",
+  },
+  {
+    slug: "campus-blog",
+    name: "Campus Blog",
+    description: "A minimalist blog for sharing news and stories from campus.",
+  },
 ];
 
-export function getProject(slug: string){
-    return projects.find(project => project.slug === slug);
+export function getProject(slug: string) {
+  return projects.find((project) => project.slug === slug);
 }

@@ -16,8 +16,10 @@ export default async function ProjectPage({
   // Demo delay: keep the loading screen visible for 2 seconds.
   await new Promise((resolve) => setTimeout(resolve, 2000));
 
-  if (slug === 'broken') {
-    throw new Error('Demo error: Project failed to load');
+  if (slug === 'broken' || slug === 'error') {
+    throw new Error(
+      'Demo error: This project failed to load. Please try again.',
+    );
   }
 
   const project = getProject(slug);

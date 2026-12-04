@@ -2,6 +2,9 @@
 
 ## Lab 1 Answers
 
-1. **Why do we `await params` in Next.js 16?** Route parameters are provided as a promise, so the page awaits `params` to get the dynamic slug.
-2. **When does `loading.tsx` show, and when does `error.tsx` show?** `loading.tsx` shows while route content is loading, while `error.tsx` shows when an error occurs in that route segment.
-3. **Why must `error.tsx` start with `"use client"`?** An error boundary needs client-side React behavior to catch errors and run the interactive `retry` function.
+1. **Why do we `await params` in Next.js 16?**
+In Next.js 16, route parameters are asynchronous and `params` is provided as a promise. We await it before reading values such as the page's dynamic slug.
+2. **When does `loading.tsx` show, and when does `error.tsx` show?**
+`loading.tsx` appears while the route's page is waiting for content to finish loading. `error.tsx` appears when rendering in that route segment throws an error.
+3. **Why must `error.tsx` start with `"use client"`?**
+Error boundaries need client-side React behavior so they can handle rendering errors and update the screen. The `"use client"` directive also lets the Retry button call the interactive `retry` function.
